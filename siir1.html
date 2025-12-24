@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şiir Başlığı</title> <style>
+        body {
+            background-color: #1a1a1a; /* Arka plan rengi (Koyu Gri) */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        h1 { margin-bottom: 20px; color: #f0a500; } /* Başlık Rengi */
+        
+        /* Ses Oynatıcı Tasarımı */
+        audio {
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 30px;
+            border-radius: 30px;
+        }
+
+        /* Şiir Kutusu */
+        #lyrics-container {
+            width: 100%;
+            max-width: 500px;
+            height: 60vh; /* Ekranın %60'ı kadar yer kaplasın */
+            overflow-y: auto; /* Aşağı doğru kaydırma */
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            background: #2b2b2b;
+            border-radius: 15px;
+            scroll-behavior: smooth;
+        }
+
+        /* Mısraların Görünümü */
+        .line {
+            padding: 10px;
+            margin: 5px 0;
+            opacity: 0.5; /* Pasifken soluk dursun */
+            transition: all 0.3s ease;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        /* Aktif Mısra (Okunan Satır) */
+        .line.active {
+            opacity: 1;
+            color: #f0a500; /* Parlayan renk (Altın sarısı) */
+            font-weight: bold;
+            transform: scale(1.05); /* Hafif büyüsün */
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Şiir 17: Şiir 17</h1>
+
+    <audio id="player" controls>
+        <source src="siir 17.mp4" type="audio/mpeg">
+        Tarayıcınız bu ses formatını desteklemiyor.
+    </audio>
+
+    <div id="lyrics-container">
+        <div class="line" data-time="0">Bir gülüşün bin derdime derman olur</div>
+        <div class="line" data-time="4">Yarim gamlıysa dünyam karanlık olur</div>
+        <div class="line" data-time="12">On ikinci saniyede buraya geçiyor.</div>
+        <div class="line" data-time="18">Burada ses yükseliyor kanka dikkat et.</div>
+        <div class="line" data-time="24">Ve son mısra burada bitiyor.</div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('player');
+        const lines = document.querySelectorAll('.line');
+        const container = document.getElementById('lyrics-container');
+
+        audio.addEventListener('timeupdate', () => {
+            const currentTime = audio.currentTime;
+
+            lines.forEach((line, index) => {
+                const time = parseFloat(line.getAttribute('data-time'));
+                const nextTime = lines[index + 1] ? parseFloat(lines[index + 1].getAttribute('data-time')) : Infinity;
+
+                if (currentTime >= time && currentTime < nextTime) {
+                    // Eski aktifleri temizle
+                    document.querySelector('.line.active')?.classList.remove('active');
+                    // Yeniyi aktif yap
+                    line.classList.add('active');
+                    
+                    // Otomatik kaydırma (Scroll)
+                    line.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
